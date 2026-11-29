@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 - Memoria de chat con @MemoryId</title>
+<style>
+  body { background:#ffffff; color:#111827; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; margin:0; padding:32px 24px; }
+  h1 { font-size:28px; margin:0 0 8px 0; }
+  p.lead { font-size:16px; margin:0 0 24px 0; max-width:1000px; color:#374151; }
+  .box { border:1.5px solid #1f2937; border-radius:10px; padding:12px; overflow-x:auto; background:#ffffff; }
+  svg { display:block; width:100%; min-width:900px; height:auto; }
+</style>
+</head>
+<body>
+<h1>04 - Memoria de chat con @MemoryId</h1>
+<p class="lead">Cada usuario (Ana, Luis) se identifica con un @MemoryId y recibe su propia MessageWindowChatMemory de 10 mensajes, de modo que sus conversaciones nunca se mezclan.</p>
+<div class="box">
+<svg viewBox="0 0 1900 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura y flujo principal de la memoria de chat por usuario">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect x="650" y="100" width="560" height="160" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="668" y="124" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1" fill="#1d4ed8">1 MEMORIA POR MEMORYID</text>
+
+  <rect x="20" y="150" width="200" height="76" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="120" y="178" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="15" font-weight="700" fill="#111827">Cliente</text>
+  <text x="120" y="202" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#111827">Main.main()</text>
+
+  <rect x="340" y="150" width="200" height="76" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="440" y="178" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="15" font-weight="700" fill="#111827">Servicio de IA</text>
+  <text x="440" y="202" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#111827">AiServices.builder()</text>
+
+  <rect x="670" y="150" width="200" height="76" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="770" y="178" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="15" font-weight="700" fill="#111827">Proveedor de memoria</text>
+  <text x="770" y="202" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#111827">chatMemoryProvider</text>
+
+  <rect x="990" y="150" width="200" height="76" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="1090" y="178" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="15" font-weight="700" fill="#111827">Memoria por usuario</text>
+  <text x="1090" y="202" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#111827">MessageWindowChatMemory</text>
+
+  <rect x="1340" y="150" width="200" height="76" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="1440" y="178" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="15" font-weight="700" fill="#111827">Modelo de chat</text>
+  <text x="1440" y="202" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#111827">AnthropicChatModel</text>
+
+  <rect x="1670" y="150" width="200" height="76" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="1770" y="178" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="15" font-weight="700" fill="#111827">Anthropic API</text>
+  <text x="1770" y="202" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#111827">api.anthropic.com</text>
+
+  <rect x="1340" y="360" width="200" height="76" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+  <text x="1440" y="388" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="15" font-weight="700" fill="#b45309">Error de la API</text>
+  <text x="1440" y="412" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#b45309">ANTHROPIC_API_KEY</text>
+
+  <line x1="220" y1="188" x2="338" y2="188" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="280" y="177" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#111827">id + mensaje</text>
+
+  <line x1="540" y1="188" x2="668" y2="188" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="604" y="177" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#111827">memoryId</text>
+
+  <line x1="870" y1="188" x2="988" y2="188" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="930" y="177" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#111827">crea una por id</text>
+
+  <line x1="1190" y1="188" x2="1338" y2="188" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="1265" y="177" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#111827">historial ≤ 10</text>
+
+  <line x1="1540" y1="188" x2="1668" y2="188" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="1604" y="177" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#111827">solicitud</text>
+
+  <path d="M1770 150 V50 H120 V148" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+  <text x="945" y="40" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#111827">respuesta del modelo (también se guarda en la memoria del usuario)</text>
+
+  <line x1="1440" y1="226" x2="1440" y2="358" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
+  <text x="1455" y="296" text-anchor="start" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#b45309">401 / tiempo agotado</text>
+
+  <path d="M1340 398 H440 V228" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#arrowOrange)"/>
+  <text x="890" y="388" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#b45309">reintentar con el mismo memoryId</text>
+</svg>
+</div>
+</body>
+</html>
