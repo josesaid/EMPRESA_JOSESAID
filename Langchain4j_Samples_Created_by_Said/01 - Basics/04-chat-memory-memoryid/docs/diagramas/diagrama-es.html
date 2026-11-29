@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 - Memoria de chat con @MemoryId</title>
+<style>
+body{background:#fff;color:#1f2937;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;padding:24px}
+h1{font-size:26px;margin:0 0 8px}
+p.lead{font-size:16px;margin:0 0 18px;color:#374151}
+.box{border:1px solid #cbd5e1;border-radius:10px;padding:12px;background:#fff}
+svg{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<h1>04 - Memoria de chat con @MemoryId</h1>
+<p class="lead">Cada usuario tiene su propio historial de conversación, identificado por el parámetro @MemoryId, y una ventana de memoria que conserva solo los 10 mensajes más recientes.</p>
+<div class="box">
+<svg viewBox="0 0 1700 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura y flujo principal de la memoria de chat por usuario">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0 0 L10 5 L0 10 z" fill="#1f2937"/>
+</marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0 0 L10 5 L0 10 z" fill="#b45309"/>
+</marker>
+</defs>
+
+<rect x="860" y="120" width="240" height="290" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="876" y="142" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" letter-spacing="1">1 MEMORIA POR USUARIO</text>
+
+<rect x="20" y="170" width="180" height="70" rx="6" fill="#fff" stroke="#1f2937" stroke-width="1.5"/>
+<text x="110" y="196" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#1f2937">Aplicación</text>
+<text x="110" y="219" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#1f2937">Main.main()</text>
+
+<rect x="300" y="170" width="180" height="70" rx="6" fill="#fff" stroke="#1f2937" stroke-width="1.5"/>
+<text x="390" y="196" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#1f2937">Interfaz</text>
+<text x="390" y="219" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#1f2937">Assistant.chat()</text>
+
+<rect x="580" y="170" width="180" height="70" rx="6" fill="#fff" stroke="#1f2937" stroke-width="1.5"/>
+<text x="670" y="196" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#1f2937">Proxy del servicio</text>
+<text x="670" y="219" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#1f2937">AiServices.builder()</text>
+
+<rect x="890" y="170" width="180" height="70" rx="6" fill="#fff" stroke="#1f2937" stroke-width="1.5"/>
+<text x="980" y="196" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#1f2937">Proveedor de memoria</text>
+<text x="980" y="219" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#1f2937">chatMemoryProvider()</text>
+
+<rect x="890" y="310" width="180" height="70" rx="6" fill="#fff" stroke="#1f2937" stroke-width="1.5"/>
+<text x="980" y="336" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#1f2937">Memoria de ventana</text>
+<text x="980" y="359" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#1f2937">MessageWindowChatMemory</text>
+
+<rect x="1200" y="170" width="180" height="70" rx="6" fill="#fff" stroke="#1f2937" stroke-width="1.5"/>
+<text x="1290" y="196" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#1f2937">Modelo de chat</text>
+<text x="1290" y="219" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#1f2937">AnthropicChatModel</text>
+
+<rect x="1480" y="170" width="180" height="70" rx="6" fill="#fff" stroke="#1f2937" stroke-width="1.5"/>
+<text x="1570" y="196" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#1f2937">API de Anthropic</text>
+<text x="1570" y="219" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#1f2937">api.anthropic.com</text>
+
+<rect x="890" y="470" width="180" height="70" rx="6" fill="#fff" stroke="#b45309" stroke-width="1.5"/>
+<text x="980" y="496" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#b45309">Descarta el más antiguo</text>
+<text x="980" y="519" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#b45309">withMaxMessages(10)</text>
+
+<line x1="200" y1="205" x2="300" y2="205" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="250" y="195" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#1f2937">pregunta</text>
+
+<line x1="480" y1="205" x2="580" y2="205" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="530" y="195" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#1f2937">invoca</text>
+
+<line x1="760" y1="205" x2="890" y2="205" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="805" y="195" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#1f2937">memoryId</text>
+
+<line x1="980" y1="240" x2="980" y2="310" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="990" y="280" font-family="system-ui,sans-serif" font-size="12" fill="#1f2937">1 por id</text>
+
+<path d="M1070 345 L1290 345 L1290 240" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1195" y="335" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#1f2937">historial + mensaje</text>
+
+<line x1="1380" y1="192" x2="1480" y2="192" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1430" y="182" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#1f2937">HTTP</text>
+
+<line x1="1480" y1="222" x2="1380" y2="222" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="1430" y="238" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#1f2937">respuesta</text>
+
+<path d="M1290 170 L1290 80 L110 80 L110 170" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="700" y="68" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#1f2937">respuesta del modelo, guardada en la memoria del usuario</text>
+
+<line x1="980" y1="380" x2="980" y2="470" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ao)"/>
+<text x="990" y="440" font-family="system-ui,sans-serif" font-size="12" fill="#b45309">mensaje 11 o más</text>
+
+<text x="20" y="320" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#1f2937">Ejemplo del escenario</text>
+<text x="20" y="344" font-family="system-ui,sans-serif" font-size="13" fill="#1f2937">1. Ana: «Me llamo Ana» → se guarda en la memoria de «Ana».</text>
+<text x="20" y="366" font-family="system-ui,sans-serif" font-size="13" fill="#1f2937">2. Luis: «¿Cómo me llamo?» → memoria nueva y vacía, no lo sabe.</text>
+<text x="20" y="388" font-family="system-ui,sans-serif" font-size="13" fill="#1f2937">3. Ana: «¿Cómo me llamo?» → recupera su historial y responde «Ana».</text>
+
+<line x1="20" y1="470" x2="70" y2="470" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="84" y="474" font-family="system-ui,sans-serif" font-size="13" fill="#1f2937">flujo principal</text>
+<line x1="20" y1="496" x2="70" y2="496" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="84" y="500" font-family="system-ui,sans-serif" font-size="13" fill="#1f2937">respuesta o retorno</text>
+<line x1="20" y1="522" x2="70" y2="522" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ao)"/>
+<text x="84" y="526" font-family="system-ui,sans-serif" font-size="13" fill="#b45309">límite de ventana</text>
+</svg>
+</div>
+</body>
+</html>

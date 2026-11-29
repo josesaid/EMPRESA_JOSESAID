@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>04 - Chat memory with @MemoryId</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { background: #ffffff; color: #111827; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 32px 24px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  p.lead { font-size: 16px; color: #374151; margin: 0 0 24px; max-width: 900px; }
+  .diagram { border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; background: #ffffff; max-width: 1360px; }
+  svg { display: block; width: 100%; height: auto; }
+  .box { fill: #ffffff; stroke: #1f2937; stroke-width: 1.5; }
+  .boxfail { fill: #ffffff; stroke: #b45309; stroke-width: 1.5; }
+  .group { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .glabel { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; fill: #1d4ed8; text-transform: uppercase; }
+  .name { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #111827; text-anchor: middle; }
+  .namefail { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #b45309; text-anchor: middle; }
+  .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 12px; fill: #1f2937; text-anchor: middle; }
+  .codefail { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 12px; fill: #b45309; text-anchor: middle; }
+  .lbl { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; fill: #374151; }
+  .lblfail { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; fill: #b45309; font-weight: 600; }
+  .note { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; fill: #4b5563; }
+  .flow { fill: none; stroke: #1f2937; stroke-width: 1.5; marker-end: url(#arrow); }
+  .status { fill: none; stroke: #1f2937; stroke-width: 1.5; stroke-dasharray: 6 4; marker-end: url(#arrow); }
+  .fail { fill: none; stroke: #b45309; stroke-width: 1.5; stroke-dasharray: 6 4; marker-end: url(#arrowfail); }
+</style>
+</head>
+<body>
+<h1>04 - Chat memory with @MemoryId</h1>
+<p class="lead">Each user id passed through @MemoryId gets its own MessageWindowChatMemory, so Ana and Luis never share conversation history.</p>
+<div class="diagram">
+<svg viewBox="0 0 1320 510" role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg">
+  <title id="t">Architecture and main flow of the chat memory project</title>
+  <desc id="d">The main class calls the Assistant proxy with a user id. The memory provider creates one windowed chat memory per id. The history and new message are sent to the Anthropic chat model and Claude API, and the reply returns to the caller.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="10" markerHeight="8" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#1f2937"/>
+    </marker>
+    <marker id="arrowfail" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="10" markerHeight="8" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect class="group" x="520" y="120" width="260" height="300" rx="10"/>
+  <text class="glabel" x="536" y="142">1 Memory lookup by id</text>
+
+  <rect class="box" x="20" y="190" width="160" height="70" rx="6"/>
+  <text class="name" x="100" y="216">Demo app</text>
+  <text class="code" x="100" y="238">Main.main()</text>
+
+  <rect class="box" x="250" y="190" width="200" height="70" rx="6"/>
+  <text class="name" x="350" y="216">AI Service proxy</text>
+  <text class="code" x="350" y="238">Assistant.chat(id, msg)</text>
+
+  <rect class="box" x="540" y="190" width="220" height="70" rx="6"/>
+  <text class="name" x="650" y="216">Memory provider</text>
+  <text class="code" x="650" y="238">chatMemoryProvider(id)</text>
+
+  <rect class="box" x="540" y="320" width="220" height="70" rx="6"/>
+  <text class="name" x="650" y="346">Window memory</text>
+  <text class="code" x="650" y="368">withMaxMessages(10)</text>
+
+  <rect class="box" x="860" y="190" width="190" height="70" rx="6"/>
+  <text class="name" x="955" y="216">Chat model</text>
+  <text class="code" x="955" y="238">AnthropicChatModel</text>
+
+  <rect class="box" x="1130" y="190" width="150" height="70" rx="6"/>
+  <text class="name" x="1205" y="216">Anthropic API</text>
+  <text class="code" x="1205" y="238">Claude</text>
+
+  <rect class="boxfail" x="860" y="400" width="190" height="70" rx="6"/>
+  <text class="namefail" x="955" y="426">Failure</text>
+  <text class="codefail" x="955" y="448">RuntimeException</text>
+
+  <path class="flow" d="M180 225 H250"/>
+  <text class="lbl" x="215" y="217" text-anchor="middle">id, text</text>
+
+  <path class="flow" d="M450 225 H540"/>
+  <text class="lbl" x="495" y="217" text-anchor="middle">by id</text>
+
+  <path class="flow" d="M650 260 V320"/>
+  <text class="lbl" x="662" y="295">one per id</text>
+
+  <path class="flow" d="M760 355 H820 V225 H860"/>
+  <text class="lbl" x="830" y="310">history + msg</text>
+
+  <path class="flow" d="M1050 210 H1130"/>
+  <text class="lbl" x="1090" y="202" text-anchor="middle">request</text>
+
+  <path class="status" d="M1130 245 H1050"/>
+  <text class="lbl" x="1090" y="274" text-anchor="middle">reply</text>
+
+  <path class="status" d="M955 190 V70 H100 V190"/>
+  <text class="lbl" x="530" y="62" text-anchor="middle">answer text printed</text>
+
+  <path class="fail" d="M955 260 V400"/>
+  <text class="lblfail" x="967" y="335">call fails</text>
+
+  <text class="note" x="20" y="300">Ana: introduces her name</text>
+  <text class="note" x="20" y="320">Luis: asks his name</text>
+  <text class="note" x="20" y="340">Ana: asks again</text>
+
+  <path class="flow" d="M20 460 H70"/>
+  <text class="lbl" x="80" y="464">main flow</text>
+  <path class="status" d="M180 460 H230"/>
+  <text class="lbl" x="240" y="464">status / feedback</text>
+  <path class="fail" d="M390 460 H440"/>
+  <text class="lblfail" x="450" y="464">failure</text>
+</svg>
+</div>
+</body>
+</html>
